@@ -1,0 +1,6 @@
+{
+  "name": "Crummium 9legacy",
+  "description": "A Plan 9 Rio and Acme themed Chromium browser for 9legacy with YouTube playback, 9P /mnt/web filesystem inspection, rc shell control, and native 9legacy C porting source kit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

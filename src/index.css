@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+[data-p9-theme="acme"] {
+  --p9-desktop: #777777;
+  --p9-rio-border: #55aaaa;
+  --p9-rio-border-dim: #9eeeee;
+  --p9-tag: #eaffff;
+  --p9-tag-alt: #daf5f5;
+  --p9-canvas: #ffffea;
+  --p9-surface: #f4f4d8;
+  --p9-selection: #eeee9e;
+  --p9-ink: #11181c;
+  --p9-ink-muted: #465458;
+  --p9-rule: #96b8b8;
+  --p9-accent: #0f6f6f;
+  --p9-accent-hover: #0a5858;
+  --p9-accent-fg: #ffffff;
+  --p9-danger: #9f1d1d;
+  --p9-scroll-track: #e6e6c8;
+  --p9-scroll-thumb: #99994c;
+}
+
+[data-p9-theme="rio"] {
+  --p9-desktop: #6e8282;
+  --p9-rio-border: #4f9d69;
+  --p9-rio-border-dim: #a8d8b7;
+  --p9-tag: #ebf5ee;
+  --p9-tag-alt: #dcece1;
+  --p9-canvas: #ffffff;
+  --p9-surface: #f3f7f4;
+  --p9-selection: #d2ebd9;
+  --p9-ink: #11181c;
+  --p9-ink-muted: #475750;
+  --p9-rule: #9cb8a6;
+  --p9-accent: #226641;
+  --p9-accent-hover: #184f31;
+  --p9-accent-fg: #ffffff;
+  --p9-danger: #a61c1c;
+  --p9-scroll-track: #e4ede7;
+  --p9-scroll-thumb: #6f9c7f;
+}
+
+[data-p9-theme="dark"] {
+  --p9-desktop: #0e1416;
+  --p9-rio-border: #4d9e9e;
+  --p9-rio-border-dim: #2b5454;
+  --p9-tag: #172326;
+  --p9-tag-alt: #1f2e32;
+  --p9-canvas: #12191b;
+  --p9-surface: #192427;
+  --p9-selection: #243e42;
+  --p9-ink: #edf4f4;
+  --p9-ink-muted: #9eb3b5;
+  --p9-rule: #2e4549;
+  --p9-accent: #5ec2c2;
+  --p9-accent-hover: #7ad3d3;
+  --p9-accent-fg: #0b1415;
+  --p9-danger: #f06a6a;
+  --p9-scroll-track: #141e20;
+  --p9-scroll-thumb: #3c6b6b;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--p9-desktop);
+    color: var(--p9-ink);
+    font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    outline-color: var(--p9-accent);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--p9-accent);
+    outline-offset: 1px;
+  }
+
+  /* Plan 9 Acme-inspired clean crisp scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--p9-scroll-thumb) var(--p9-scroll-track);
+  }
+}
+
+.p9-rio-desktop {
+  background-color: var(--p9-desktop);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+.p9-window-frame {
+  border: 4px solid var(--p9-rio-border);
+  background-color: var(--p9-canvas);
+  color: var(--p9-ink);
+}
+
+.p9-tagbar {
+  background-color: var(--p9-tag);
+  border-bottom: 1px solid var(--p9-rule);
+  color: var(--p9-ink);
+}
+
+.p9-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
